@@ -222,6 +222,7 @@ body::before {
 .rest-banner .btn-small { background: #fff; color: #000; border: none; }
 [data-theme="light"] .rest-banner .btn-small { background: var(--accent-pink); color: #fff; }
 
+/* ===== ИТОГИ ===== */
 .summary-content { display: flex; flex-direction: column; gap: 16px; }
 .summary-total { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .stat { padding: 16px; border-radius: var(--radius-lg); border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); }
@@ -250,9 +251,10 @@ body::before {
 .zone-label { font-size: 11px; color: var(--text-soft); font-weight: 600; }
 .zone-value { font-size: 14px; font-weight: 700; color: var(--accent-pink); }
 
-.summary-section-title { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-soft); margin: 10px 0 0; }
+.summary-section-title { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-soft); margin: 16px 0 0; }
+.summary-card { padding: 8px 20px; }
 
-/* Итоги по упражнениям (исправлены отступы) */
+/* Итоги по упражнениям (исправлены отступы внутри карточки) */
 .ex-summary { display: flex; justify-content: space-between; align-items: center; gap: 10px;
   padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
 [data-theme="light"] .ex-summary { border-bottom-color: rgba(0,0,0,0.1); }
@@ -492,7 +494,6 @@ function beep(){
     if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
     if(audioCtx.state==="suspended")audioCtx.resume();
     
-    // Более энергичный и длинный звук: два тона + гармоника
     var now=audioCtx.currentTime;
     
     // Первый тон (высокий)
